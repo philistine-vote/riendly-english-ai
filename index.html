@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRIENDLY ENGLISH AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101522;color:#fff;
+ font-family:Arial,sans-serif;padding-bottom:85px
+}
+header{
+ padding:22px 18px;background:#192438;
+ display:flex;justify-content:space-between;align-items:center
+}
+.logo{font-size:19px;font-weight:bold;color:#7de4d0}
+.profile{background:#26374d;padding:9px 13px;border-radius:20px}
+main{padding:17px;max-width:650px;margin:auto}
+h2{font-size:20px;margin-top:24px}
+p{color:#aab8ca;line-height:1.5}
+.hero{
+ background:linear-gradient(135deg,#234c61,#34315e);
+ border-radius:22px;padding:20px;margin-top:15px
+}
+.hero h1{font-size:25px;line-height:1.25}
+button{
+ border:0;border-radius:13px;padding:13px 17px;
+ background:#7de4d0;color:#10212b;font-weight:bold;
+ cursor:pointer;font-size:14px
+}
+.avatar-area{
+ display:flex;align-items:center;justify-content:center;
+ min-height:190px;background:#202c40;border-radius:18px;
+ margin-top:15px;position:relative;overflow:hidden
+}
+.avatar{
+ font-size:95px;text-align:center;
+}
+.avatar-label{
+ position:absolute;bottom:12px;background:#101522bb;
+ padding:8px 14px;border-radius:20px
+}
+.teachers{display:flex;gap:12px}
+.teacher{
+ flex:1;background:#202c40;border:2px solid transparent;
+ border-radius:16px;padding:12px;text-align:center;
+ cursor:pointer
+}
+.teacher.selected{border-color:#7de4d0}
+.teacher .face{font-size:43px}
+.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.level{
+ background:#202c40;border-radius:15px;padding:16px;
+ border:1px solid #35445a
+}
+.level small{color:#7de4d0}
+.level.locked{opacity:.45}
+.level h3{margin:7px 0}
+.progress{
+ height:9px;background:#35445a;border-radius:10px;
+ overflow:hidden;margin-top:12px
+}
+.progress div{height:100%;background:#7de4d0;width:0%}
+.activities{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.activity{
+ background:#202c40;padding:17px;border-radius:16px;
+ min-height:95px
+}
+.activity span{font-size:25px}
+.activity b{display:block;margin-top:9px}
+.daily{
+ background:#263b4a;border-radius:17px;padding:17px
+}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#192438;display:flex;justify-content:space-around;
+ padding:13px 3px;z-index:5
+}
+nav button{
+ background:none;color:#bdc8d8;padding:7px;
+ font-size:12px
+}
+#message{
+ background:#263b4a;padding:13px;border-radius:12px;
+ margin-top:14px;display:none
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">FRIENDLY ENGLISH AI</div>
+ <div class="profile">👤 Learner</div>
+</header>
+
+<main>
+<section class="hero">
+ <small>YOUR PERSONAL ENGLISH COACH</small>
+ <h1>Speak English with confidence!</h1>
+ <p>Learn, listen and speak English with your AI teacher.</p>
+ <button onclick="go('teacher')">Start Learning →</button>
+</section>
+
+<h2>Your AI Teacher</h2>
+<div class="teachers" id="teacher">
+ <div class="teacher selected" onclick="chooseTeacher(this,'Male Teacher')">
+  <div class="face">👨🏻‍🏫</div>
+  <b>Male Teacher</b>
+ </div>
+ <div class="teacher" onclick="chooseTeacher(this,'Female Teacher')">
+  <div class="face">👩🏻‍🏫</div>
+  <b>Female Teacher</b>
+ </div>
+</div>
+
+<div class="avatar-area">
+ <div class="avatar" id="avatar">👨🏻‍🏫</div>
+ <div class="avatar-label" id="teacherName">Your Male Teacher</div>
+</div>
+
+<h2>Daily Learning Goal</h2>
+<div class="daily">
+ <b>🎯 25 Minutes Speaking Goal</b>
+ <p>Practice every day and improve your English.</p>
+ <div class="progress"><div id="dailyProgress"></div></div>
+ <p id="dailyText">0 / 25 minutes completed</p>
+</div>
+
+<h2>Your English Levels</h2>
+<div class="levels">
+ <div class="level">
+  <small>LEVEL 01</small><h3>A0 Beginner</h3>
+  <p>Start from the basics.</p>
+  <button onclick="lesson('A0 Beginner')">Start Lesson</button>
+ </div>
+ <div class="level">
+  <small>LEVEL 02</small><h3>A1 Elementary</h3>
+  <p>Simple everyday English.</p>
+  <button onclick="lesson('A1 Elementary')">View Level</button>
+ </div>
+ <div class="level locked">
+  <small>LEVEL 03 🔒</small><h3>A2 Pre-Intermediate</h3>
+  <p>Build your sentences.</p>
+ </div>
+ <div class="level locked">
+  <small>LEVEL 04 🔒</small><h3>B1 Intermediate</h3>
+  <p>Speak more naturally.</p>
+ </div>
+ <div class="level locked">
+  <small>LEVEL 05 🔒</small><h3>B2 Upper-Intermediate</h3>
+  <p>Improve fluency.</p>
+ </div>
+ <div class="level locked">
+  <small>LEVEL 06 🔒</small><h3>C1 Advanced</h3>
+  <p>Advanced communication.</p>
+ </div>
+</div>
+
+<h2>Practice Activities</h2>
+<div class="activities">
+ <div class="activity" onclick="lesson('Vocabulary Quiz')">
+  <span>📚</span><b>Vocabulary Quiz</b>
+ </div>
+ <div class="activity" onclick="lesson('Listening Test')">
+  <span>🎧</span><b>Listening Test</b>
+ </div>
+ <div class="activity" onclick="lesson('Pronunciation Test')">
+  <span>🎤</span><b>Pronunciation</b>
+ </div>
+ <div class="activity" onclick="lesson('Speaking Practice')">
+  <span>🗣️</span><b>Speaking Practice</b>
+ </div>
+</div>
+
+<div id="message"></div>
+</main>
+
+<nav>
+ <button onclick="go('')">🏠<br>Home</button>
+ <button onclick="go('teacher')">👨‍🏫<br>Teacher</button>
+ <button onclick="go('')">📚<br>Lessons</button>
+ <button onclick="lesson('My Progress')">📈<br>Progress</button>
+</nav>
+
+<script>
+let selectedTeacher = "Male Teacher";
+
+function chooseTeacher(element,name){
+ document.querySelectorAll('.teacher').forEach(t=>{
+  t.classList.remove('selected');
+ });
+ element.classList.add('selected');
+ selectedTeacher=name;
+ document.getElementById('avatar').textContent=
+  name==='Male Teacher'?'👨🏻‍🏫':'👩🏻‍🏫';
+ document.getElementById('teacherName').textContent=
+  'Your '+name;
+}
+
+function lesson(name){
+ const box=document.getElementById('message');
+ box.style.display='block';
+ box.innerHTML='<b>'+name+'</b><p>This section is ready for the next development stage. Gemini AI connection will be added next.</p>';
+ box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function go(id){
+ if(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+ }else{
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+}
+</script>
+</body>
+</html>
