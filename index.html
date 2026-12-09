@@ -3,333 +3,939 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FRIENDLY ENGLISH AI</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#f5f7ff;font-family:Arial,sans-serif}
-header{padding:22px;background:#111a2b;border-bottom:1px solid #293750}
-h1{font-size:23px;color:#79e0ff;margin:0}
-header p,.muted{color:#aab6ca}
-main{max-width:720px;margin:auto;padding:16px}
-.card{background:#131e31;border:1px solid #293750;border-radius:17px;padding:18px;margin-bottom:16px}
-h2{font-size:19px;margin:0 0 14px}
-p{line-height:1.55;color:#c2cee0}
-button,select{padding:13px;border-radius:11px;border:1px solid #405675;background:#233653;color:white;font-size:15px}
-button{cursor:pointer}
-button.primary{background:#087eaa;border:0}
-button:disabled{opacity:.4}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.level{text-align:left}
-.level.active{border:2px solid #62d5ff}
-textarea{width:100%;min-height:100px;background:#0c1525;color:white;border:1px solid #405675;border-radius:12px;padding:13px;font-size:17px;margin:10px 0}
-.progress{height:9px;background:#293750;border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:#39c8f2;width:0}
-.good{color:#65e6a0}
-.bad{color:#ff8585}
-.hidden{display:none}
-.small{font-size:13px;color:#9daec5}
+:root {
+  --bg:#080e1b;
+  --panel:#142137;
+  --panel2:#0d1729;
+  --border:#293c59;
+  --blue:#0798c5;
+  --text:#f2f6ff;
+  --muted:#aebbd0;
+  --green:#54d69a;
+  --red:#ff7777;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:22px 16px;
+  background:#101b30;
+  border-bottom:1px solid var(--border);
+  text-align:center;
+}
+header h1 {
+  margin:0;
+  font-size:23px;
+  letter-spacing:1px;
+}
+header p {color:var(--muted);margin:8px 0 0}
+main {max-width:850px;margin:auto;padding:15px}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:18px;
+  margin-bottom:16px;
+}
+h2 {font-size:20px;margin:0 0 14px}
+h3 {margin:0 0 12px}
+p {line-height:1.6}
+.small {font-size:13px;color:var(--muted)}
+.muted {color:var(--muted)}
+button,select,textarea,input {
+  font:inherit;
+}
+button {
+  border:1px solid var(--border);
+  background:#233956;
+  color:white;
+  padding:13px 16px;
+  border-radius:12px;
+  cursor:pointer;
+  margin:4px 3px 4px 0;
+}
+button.primary {
+  background:var(--blue);
+  border-color:var(--blue);
+}
+button:disabled {opacity:.45;cursor:not-allowed}
+button.danger {background:#63323a}
+select,textarea,input {
+  width:100%;
+  background:var(--panel2);
+  color:white;
+  border:1px solid #435979;
+  border-radius:12px;
+  padding:13px;
+  margin:7px 0;
+}
+textarea {min-height:115px;resize:vertical}
+.progress {
+  height:10px;
+  background:#26344b;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+.progress div {
+  height:100%;
+  background:var(--green);
+  width:0%;
+}
+.levels {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+.level {
+  padding:14px 5px;
+  text-align:center;
+  background:#1d304c;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.level.active {border:2px solid var(--blue)}
+.level.locked {opacity:.4}
+.question {
+  font-size:22px;
+  line-height:1.5;
+  margin:15px 0;
+}
+.feedback {
+  padding:14px;
+  background:var(--panel2);
+  border-radius:12px;
+  margin-top:14px;
+  line-height:1.7;
+}
+.good {color:var(--green)}
+.bad {color:var(--red)}
+.row {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.row button {flex:1}
+.stat {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.stat div {
+  background:var(--panel2);
+  border-radius:12px;
+  padding:13px;
+}
+.stat strong {
+  display:block;
+  font-size:22px;
+  margin-top:5px;
+}
+#status {color:var(--muted);font-size:14px}
+.hidden {display:none!important}
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:20px;
+  font-size:12px;
+}
+@media(max-width:400px) {
+  .levels {grid-template-columns:repeat(2,1fr)}
+  .question {font-size:19px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>FRIENDLY ENGLISH AI</h1>
-<p>Your personal English learning journey</p>
+  <h1>FRIENDLY ENGLISH AI</h1>
+  <p>Your personal English speaking teacher</p>
 </header>
 
 <main>
+
 <section class="card">
-<h2>Welcome back!</h2>
-<p>Continue your English learning journey.</p>
-<div class="progress"><div id="overallBar"></div></div>
-<p id="overallText">0% completed</p>
+  <h2>👨‍🏫 Choose your teacher</h2>
+  <select id="teacher">
+    <option value="Female">Female teacher</option>
+    <option value="Male">Male teacher</option>
+  </select>
+
+  <h2 style="margin-top:20px">📚 Your English journey</h2>
+  <div class="levels" id="levels"></div>
+
+  <p class="small">
+    A structured 90-day learning path. Actual progress depends
+    on your practice and exam results.
+  </p>
 </section>
 
 <section class="card">
-<h2>Choose your teacher</h2>
-<select id="teacher" onchange="save()">
-<option value="male">Male Teacher</option>
-<option value="female">Female Teacher</option>
-</select>
+  <h2>📊 Your learning progress</h2>
+  <div class="stat">
+    <div>
+      <span class="small">Current level</span>
+      <strong id="currentLevel">A0</strong>
+    </div>
+    <div>
+      <span class="small">Completed lessons</span>
+      <strong id="completedCount">0</strong>
+    </div>
+    <div>
+      <span class="small">Exam score</span>
+      <strong id="examScore">--</strong>
+    </div>
+    <div>
+      <span class="small">Practice today</span>
+      <strong id="practiceTime">0 min</strong>
+    </div>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <p class="small" id="progressText">Start your first lesson.</p>
 </section>
 
 <section class="card">
-<h2>Your English level</h2>
-<div class="grid" id="levels"></div>
-<p class="small">Pass the examination to unlock the next level.</p>
+  <h2>📖 Current lesson</h2>
+  <h3 id="lessonTitle">A0 - Lesson 1</h3>
+  <p id="lessonDescription" class="muted">
+    Learn basic English introductions.
+  </p>
+  <p id="lessonNumber" class="small">Lesson 1 of 5</p>
+
+  <button class="primary" id="startLesson">Start lesson</button>
+  <button id="completeLesson">Complete lesson</button>
+</section>
+
+<section class="card" id="practiceCard">
+  <h2>🎧 Speaking practice</h2>
+  <p class="small" id="practiceLabel">Listen and answer in English.</p>
+
+  <div class="question" id="question">
+    Press Start lesson to begin.
+  </div>
+
+  <div class="row">
+    <button id="listenBtn">🔊 Listen</button>
+    <button id="micBtn">🎙️ Speak</button>
+  </div>
+
+  <textarea id="answer" placeholder="Type your English answer here..."></textarea>
+
+  <button class="primary" id="submitBtn">Submit answer</button>
+
+  <div id="feedback" class="feedback hidden"></div>
+
+  <button id="nextBtn" class="primary hidden">Next question</button>
 </section>
 
 <section class="card">
-<h2 id="lessonTitle">Your lesson</h2>
-<p id="lessonDescription">Start learning English.</p>
-<p class="small" id="lessonNumber"></p>
-<button class="primary" onclick="startLesson()">Start lesson</button>
-<button onclick="completeLesson()" id="nextButton">Complete lesson</button>
-</section>
-
-<section class="card hidden" id="practice">
-<h2>Speaking practice</h2>
-<p id="question"></p>
-<button onclick="listenQuestion()">Listen 🔊</button>
-<textarea id="answer" placeholder="Write your English answer here..."></textarea>
-<button class="primary" onclick="checkAnswer()">Submit answer</button>
-<div id="feedback"></div>
+  <h2>🏆 Level examination</h2>
+  <p id="examInfo" class="muted">
+    Complete all A0 lessons first. Then start your exam.
+  </p>
+  <p id="examCounter" class="small">10 questions • Need 9 correct to pass</p>
+  <button class="primary" id="examBtn">Start level examination</button>
+  <button id="resetExam">Reset current exam</button>
 </section>
 
 <section class="card">
-<h2>Level examination</h2>
-<p id="examInfo">Complete all lessons to unlock the test.</p>
-<button class="primary" id="examButton" onclick="startExam()" disabled>Start level test</button>
-<div id="examArea" class="hidden">
-<p id="examQuestion"></p>
-<button onclick="listenExam()">Listen 🔊</button>
-<textarea id="examAnswer" placeholder="Write your answer in English..."></textarea>
-<button class="primary" onclick="submitExam()">Submit answer</button>
-<div id="examFeedback"></div>
-</div>
+  <h2>⏱️ Daily practice goal</h2>
+  <p>Daily target: 25 minutes or more.</p>
+  <div class="progress"><div id="dailyBar"></div></div>
+  <p id="dailyText" class="small">0 / 25 minutes</p>
+  <button class="primary" id="timerBtn">Start practice timer</button>
+  <button id="stopTimer">Stop timer</button>
 </section>
 
 <section class="card">
-<h2>Learning history</h2>
-<p id="history">No completed lessons yet.</p>
-<button onclick="resetProgress()">Reset progress</button>
+  <h2>📚 Learning history</h2>
+  <div id="history" class="small">No learning history yet.</div>
 </section>
+
+<section class="card">
+  <h2>⚙️ Progress settings</h2>
+  <p class="small">
+    Your learning progress is saved in this browser.
+    Clearing browser data may erase it.
+  </p>
+  <button class="danger" id="resetProgress">Reset all progress</button>
+</section>
+
+<p id="status">Ready to learn.</p>
+
 </main>
 
+<footer>
+  FRIENDLY ENGLISH AI • Learn a little every day.
+</footer>
+
 <script>
-const courses={
-A0:{
-lessons:["Alphabet and basic sounds","Greetings and introductions","My name and family","Numbers and everyday words","Simple questions and answers"],
-questions:[
-["What is your name?","name",["my name is","i am","i'm"],"You should tell your name.","My name is Alex."],
-["Where are you from?","place",["i am from","i'm from","from bangladesh","i come from"],"You should tell where you come from.","I am from Bangladesh."],
-["How are you today?","feeling",["i am fine","i'm fine","i am good","i'm good","i am happy","i feel"],"You should describe how you feel.","I am fine, thank you."],
-["What is your favourite food?","food",["my favourite food is","my favorite food is","i like","i love"],"You should name a food you like.","My favourite food is rice."],
-["How old are you?","age",["i am","i'm","years old"],"You should tell your age.","I am 18 years old."],
-["Where do you live?","place",["i live in","i live at","i am from"],"You should tell where you live.","I live in Dhaka."],
-["Do you like English?","yesno",["yes","no","i like","i don't like","i do"],"Answer yes or no and add a reason if you can.","Yes, I like English."],
-["What do you do every morning?","routine",["i wake","i eat","i brush","i get up","every morning"],"Tell me one thing you do in the morning.","I wake up every morning."],
-["Tell me about your family.","family",["my family","i have","my father","my mother","brother","sister"],"Say something about your family.","I have a small family."],
-["What is your favourite colour?","colour",["my favourite colour is","my favorite color is","i like"],"Name a colour you like.","My favourite colour is blue."]
-]},
-A1:{
-lessons:["Daily routines","Talking about family","Food and shopping","Places and directions","Past and future basics"],
-questions:[
-["What time do you wake up?","routine",["i wake up","at"],"Tell me when you wake up.","I wake up at seven."],
-["What do you usually eat for breakfast?","food",["i eat","i have","for breakfast"],"Tell me what you eat.","I eat eggs for breakfast."],
-["Describe your family.","family",["my family","father","mother","brother","sister"],"Talk about people in your family.","My family has four members."],
-["What did you do yesterday?","past",["yesterday","i went","i played","i watched","i visited","i studied"],"Talk about something in the past.","I studied English yesterday."],
-["What will you do tomorrow?","future",["tomorrow","i will","i am going to"],"Tell me about a future plan.","I will study tomorrow."],
-["How do you go to school or work?","travel",["by bus","by car","on foot","i go","by train"],"Explain how you travel.","I go by bus."],
-["What do you do in your free time?","hobby",["i like","i enjoy","i play","i read","in my free time"],"Tell me about a hobby.","I like reading books."],
-["Describe your home.","home",["my home","there is","there are","i live"],"Describe where you live.","My home has three rooms."],
-["What is your favourite season?","season",["my favourite season","i like","because"],"Name a season and say why.","I like winter because it is cool."],
-["Can you describe your best friend?","friend",["my friend","he is","she is","kind","friendly"],"Tell me about your friend.","My best friend is very kind."]
-]},
-A2:{
-lessons:["Describing experiences","Making plans","Everyday conversations","Explaining problems"],
-questions:[
-["Describe a memorable day.","experience",["i remember","it was","we went","memorable"],"Describe an event or day.","I remember a wonderful day with my family."],
-["What are your plans for next weekend?","future",["i will","i am going to","next weekend"],"Explain your plans.","I am going to visit my friend."],
-["How do you stay healthy?","health",["i exercise","i eat","i drink","healthy"],"Give one or more healthy habits.","I exercise and eat healthy food."],
-["What would you do if it rained tomorrow?","conditional",["i would","if it rains","stay home"],"Explain what you would do.","I would stay at home."],
-["Tell me about a place you visited.","place",["i visited","i went","the place","it was"],"Describe a place you know.","I visited a beautiful village."],
-["Why are you learning English?","reason",["because","i want","for my","learning english"],"Explain your reason.","I am learning English because I want to communicate."],
-["Compare city life and village life.","compare",["city","village","more","less","but"],"Mention a difference.","City life is busier than village life."],
-["What do you do when you feel tired?","routine",["i rest","i sleep","i take","when"],"Describe what you do.","I take a rest when I feel tired."],
-["Describe your favourite movie.","movie",["movie","film","story","i like"],"Tell me about a movie.","I like this movie because its story is interesting."],
-["What skill would you like to learn?","skill",["i would like","i want to learn","skill"],"Name a skill and explain why.","I would like to learn programming."]
-]},
-B1:{
-lessons:["Sharing opinions","Storytelling","Travel conversations","Explaining your ideas"],
-questions:[
-["Why is education important?","reason",["because","education","important"],"Give a reason.","Education is important because it creates opportunities."],
-["Describe a challenge you overcame.","experience",["challenge","i learned","i managed","because"],"Explain a challenge and what you learned.","I overcame a difficult challenge by staying patient."],
-["What are the advantages of technology?","opinion",["technology","helps","because","advantages"],"Give an advantage and explain it.","Technology helps people communicate easily."],
-["Should students learn online? Why?","opinion",["students","online","because","should"],"Give your opinion with a reason.","I think students should learn online because it is flexible."],
-["Describe a person who inspires you.","person",["inspires","because","person","he","she"],"Describe the person and why.","My teacher inspires me because he is helpful."],
-["How can we protect the environment?","solution",["we can","environment","recycle","reduce","plant"],"Suggest a practical action.","We can protect the environment by planting trees."],
-["What makes a good friend?","opinion",["friend","honest","trust","kind"],"Describe an important quality.","A good friend is honest and supportive."],
-["Tell me about a journey you enjoyed.","experience",["journey","travel","visited","enjoyed"],"Describe a journey.","I enjoyed a journey with my family."],
-["How do you manage your time?","routine",["i plan","schedule","time","prioritise"],"Explain your method.","I make a schedule to manage my time."],
-["What would you change in your town?","solution",["i would","town","improve","change"],"Suggest one improvement.","I would improve public transport."]
-]},
-B2:{
-lessons:["Detailed discussions","Expressing arguments","Understanding natural speech"],
-questions:[
-["Do social media platforms do more good than harm?","opinion",["social media","because","however","benefit","harm"],"Give a balanced opinion.","Social media connects people, although it can also spread misinformation."],
-["How should people respond to failure?","opinion",["failure","learn","experience","should"],"Explain a constructive response.","People should treat failure as an opportunity to learn."],
-["What makes communication effective?","opinion",["communication","clear","listen","understand"],"Discuss useful communication skills.","Effective communication requires clear expression and active listening."],
-["Should technology replace traditional classrooms?","opinion",["technology","classroom","although","because"],"Discuss both sides.","Technology is useful, although classrooms offer direct interaction."],
-["How can cities become more sustainable?","solution",["cities","public transport","energy","reduce","sustainable"],"Suggest practical changes.","Cities can invest in public transport and renewable energy."],
-["Why is critical thinking important?","reason",["critical thinking","because","information","decision"],"Explain its value.","Critical thinking helps people evaluate information."],
-["Describe a decision that changed your plans.","experience",["decision","because","changed","plans"],"Explain the decision and result.","A decision to study changed my daily routine."],
-["What qualities make a good leader?","opinion",["leader","responsible","listen","decision"],"Name important qualities.","A good leader listens and makes responsible decisions."],
-["How can people maintain work-life balance?","solution",["balance","time","rest","schedule"],"Give practical advice.","People can maintain balance by setting clear priorities."],
-["Does travel help people understand other cultures?","opinion",["travel","culture","because","understand"],"Explain your view.","Travel helps people understand different cultures."]
-]},
-C1:{
-lessons:["Advanced conversations","Complex ideas and opinions","Fluent communication"],
-questions:[
-["How has technology transformed human relationships?","opinion",["technology","relationships","communication","although","however"],"Explain different effects.","Technology has transformed relationships by making communication immediate, although it can reduce face-to-face interaction."],
-["What is the relationship between freedom and responsibility?","opinion",["freedom","responsibility","society","because"],"Explain how these ideas connect.","Freedom and responsibility are connected because choices affect others."],
-["How should society address misinformation?","solution",["misinformation","education","sources","verify"],"Suggest a thoughtful solution.","Society should promote media literacy and encourage people to verify sources."],
-["Can economic growth exist alongside environmental protection?","opinion",["economic","environment","sustainable","although"],"Discuss the relationship.","Economic growth can coexist with environmental protection through sustainable policies."],
-["What makes an argument convincing?","opinion",["evidence","argument","reasoning","clear"],"Explain what supports an argument.","A convincing argument combines reliable evidence with clear reasoning."],
-["How do cultural differences influence communication?","opinion",["culture","communication","context","understand"],"Discuss the influence.","Cultural differences influence communication through language and social expectations."],
-["Should artificial intelligence make important decisions?","opinion",["artificial intelligence","decisions","human","ethical"],"Give a balanced answer.","AI can support decisions, but human oversight remains essential."],
-["What does lifelong learning mean to you?","meaning",["lifelong learning","continue","knowledge","skills"],"Explain the idea.","Lifelong learning means continuously developing knowledge and skills."],
-["How can communities become more inclusive?","solution",["communities","inclusive","access","respect"],"Suggest meaningful actions.","Communities can become inclusive by improving access and respecting differences."],
-["Why is adapting to change an important skill?","reason",["adapt","change","because","challenge"],"Explain why it matters.","Adapting to change helps people respond effectively to new challenges."]
-]}
+"use strict";
+
+/* --------------------------------
+   YOUR CLOUDFLARE WORKER ADDRESS
+---------------------------------- */
+
+const API_URL =
+"https://cold-sound-8e48friendly-english-ai.azmainax.workers.dev";
+
+/* --------------------------------
+   COURSE CONTENT
+---------------------------------- */
+
+const COURSE = {
+  A0: [
+    "Greetings and introductions",
+    "My name and my country",
+    "Family and friends",
+    "Food and daily life",
+    "Basic questions and answers"
+  ],
+  A1: [
+    "Daily routines",
+    "Talking about your home",
+    "Shopping and numbers",
+    "Likes and dislikes",
+    "Simple past experiences"
+  ],
+  A2: [
+    "Describing experiences",
+    "Travel conversations",
+    "Plans and future events",
+    "Everyday problem solving",
+    "Longer conversations"
+  ],
+  B1: [
+    "Telling stories",
+    "Giving personal opinions",
+    "Explaining experiences",
+    "Discussing everyday topics",
+    "Speaking with confidence"
+  ],
+  B2: [
+    "Detailed discussions",
+    "Agreeing and disagreeing",
+    "Explaining complex ideas",
+    "Debates and arguments",
+    "Natural conversation"
+  ],
+  C1: [
+    "Advanced discussions",
+    "Expressing subtle opinions",
+    "Professional communication",
+    "Fluent storytelling",
+    "Advanced speaking examination"
+  ]
 };
 
-const keys=Object.keys(courses);
-let data=JSON.parse(localStorage.getItem("friendlyEnglishProgress")||"null")||{
-teacher:"male",level:"A0",lessonIndex:0,completed:[],history:[],examPassed:[],examSeen:{}
-};
-let activeQuestion=null,examQuestions=[],examIndex=0,examScore=0;
+const LEVELS = Object.keys(COURSE);
+const REQUIRED_SCORE = 9;
+const EXAM_LENGTH = 10;
+const STORAGE_KEY = "friendlyEnglishProgressV3";
 
-function save(){
-data.teacher=document.getElementById("teacher").value;
-localStorage.setItem("friendlyEnglishProgress",JSON.stringify(data));
-}
-function levelIndex(){return keys.indexOf(data.level)}
-function render(){
-document.getElementById("teacher").value=data.teacher;
-let box=document.getElementById("levels");
-box.innerHTML="";
-keys.forEach((level,i)=>{
-let unlocked=i===0||data.examPassed.includes(keys[i-1]);
-let b=document.createElement("button");
-b.className="level "+(level===data.level?"active":"");
-b.disabled=!unlocked;
-b.innerHTML="<b>"+level+"</b><br><span class='small'>"+(unlocked?"Available":"Locked")+"</span>";
-b.onclick=()=>{data.level=level;data.lessonIndex=0;save();render()};
-box.appendChild(b);
+const freshData = () => ({
+  levelIndex: 0,
+  lessonIndex: 0,
+  completed: {},
+  history: [],
+  teacher: "Female",
+  interactionId: null,
+  recentQuestions: [],
+  exam: null,
+  daily: {},
+  lastLesson: "",
+  totalCorrect: 0
 });
-let c=courses[data.level];
-data.lessonIndex=Math.min(data.lessonIndex,c.lessons.length-1);
-document.getElementById("lessonTitle").textContent=data.level+" — "+c.lessons[data.lessonIndex];
-document.getElementById("lessonDescription").textContent="Learn this topic, listen carefully and practise speaking.";
-document.getElementById("lessonNumber").textContent="Lesson "+(data.lessonIndex+1)+" of "+c.lessons.length;
-let total=keys.reduce((n,k)=>n+courses[k].lessons.length,0);
-let done=data.completed.length;
-let pct=Math.round(done/total*100);
-document.getElementById("overallBar").style.width=pct+"%";
-document.getElementById("overallText").textContent=pct+"% completed";
-let allDone=c.lessons.every((_,i)=>data.completed.includes(data.level+":"+i));
-document.getElementById("examButton").disabled=!allDone||data.examPassed.includes(data.level);
-document.getElementById("examInfo").textContent=data.examPassed.includes(data.level)?"Level passed!":allDone?"All lessons completed. Take your level test.":"Complete all lessons in "+data.level+" first.";
-document.getElementById("history").textContent=data.history.length?data.history.slice(-15).join(" • "):"No completed lessons yet.";
+
+function loadData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return saved ? {...freshData(), ...saved} : freshData();
+  } catch {
+    return freshData();
+  }
 }
-function speak(text){
-if(!("speechSynthesis" in window)){alert("Speech is not supported in this browser.");return}
-speechSynthesis.cancel();
-let u=new SpeechSynthesisUtterance(text);
-u.lang="en-US";u.rate=.95;u.pitch=1;u.volume=1;
-speechSynthesis.speak(u);
+
+let data = loadData();
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  render();
 }
-function startLesson(){
-let qs=courses[data.level].questions;
-activeQuestion=qs[data.lessonIndex%qs.length];
-document.getElementById("practice").classList.remove("hidden");
-document.getElementById("question").textContent=activeQuestion[0];
-document.getElementById("answer").value="";
-document.getElementById("feedback").textContent="";
+
+function currentLevel() {
+  return LEVELS[data.levelIndex];
 }
-function listenQuestion(){if(activeQuestion)speak(activeQuestion[0])}
-function evaluate(q,answer){
-let a=answer.toLowerCase().replace(/[.,!?']/g," ").replace(/\s+/g," ").trim();
-let words=a.split(" ").filter(Boolean);
-if(words.length<2)return {ok:false,reason:"Your answer is too short. Please try a complete sentence.",example:q[3]};
-let patterns=q[2];
-let matched=patterns.some(p=>a.includes(p));
-if(!matched)return {ok:false,reason:q[3],example:q[4]};
-if(q[1]==="place" && /where are you from/i.test(q[0]) && !/(from|come from)/.test(a))
-return {ok:false,reason:q[3],example:q[4]};
-if(q[1]==="food" && !/(food|eat|like|love|favourite|favorite)/.test(a))
-return {ok:false,reason:q[3],example:q[4]};
-if(words.length<3 && !["yes","no"].includes(a))
-return {ok:false,reason:"Try adding a little more information.",example:q[4]};
-return {ok:true,reason:"Good answer! Your response matches the question.",example:""};
+
+function currentLessons() {
+  return COURSE[currentLevel()];
 }
-function showResult(target,result){
-target.innerHTML=result.ok?
-"<p class='good'><b>✓ Correct answer!</b> "+result.reason+"</p>":
-"<p class='bad'><b>✗ Not quite right.</b> "+result.reason+"</p><p><b>Example answer:</b> "+result.example+"</p>";
+
+function lessonKey() {
+  return currentLevel() + "_" + data.lessonIndex;
 }
-function checkAnswer(){
-if(!activeQuestion)return;
-let answer=document.getElementById("answer").value.trim();
-if(!answer){alert("Please write an answer first.");return}
-let result=evaluate(activeQuestion,answer);
-showResult(document.getElementById("feedback"),result);
-if(result.ok)speak("Good answer. Well done!");
-else speak("Not quite. Listen to the example answer.");
+
+function isLessonComplete(key) {
+  return !!data.completed[key];
 }
-function completeLesson(){
-let key=data.level+":"+data.lessonIndex;
-if(!data.completed.includes(key)){
-data.completed.push(key);
-data.history.push(data.level+": "+courses[data.level].lessons[data.lessonIndex]);
+
+function completedTotal() {
+  return Object.keys(data.completed).filter(k => data.completed[k]).length;
 }
-if(data.lessonIndex<courses[data.level].lessons.length-1)data.lessonIndex++;
-save();render();
-document.getElementById("practice").classList.add("hidden");
+
+function todayKey() {
+  return new Date().toLocaleDateString("en-CA");
 }
-function startExam(){
-let pool=[...courses[data.level].questions];
-let seen=data.examSeen[data.level]||[];
-let fresh=pool.filter(q=>!seen.includes(q[0]));
-if(fresh.length<10){seen=[];fresh=[...pool]}
-examQuestions=fresh.sort(()=>Math.random()-.5).slice(0,10);
-data.examSeen[data.level]=seen.concat(examQuestions.map(q=>q[0]));
-save();
-examIndex=0;examScore=0;
-document.getElementById("examArea").classList.remove("hidden");
-showExam();
+
+function todayMinutes() {
+  return data.daily[todayKey()] || 0;
 }
-function showExam(){
-let q=examQuestions[examIndex];
-document.getElementById("examQuestion").textContent="Question "+(examIndex+1)+" of 10: "+q[0];
-document.getElementById("examAnswer").value="";
-document.getElementById("examFeedback").textContent="";
-speak(q[0]);
+
+function render() {
+  const level = currentLevel();
+  const lessons = currentLessons();
+
+  document.getElementById("teacher").value = data.teacher;
+  document.getElementById("currentLevel").textContent = level;
+  document.getElementById("completedCount").textContent = completedTotal();
+  document.getElementById("practiceTime").textContent =
+    todayMinutes() + " min";
+
+  document.getElementById("lessonTitle").textContent =
+    level + " - " + lessons[data.lessonIndex];
+
+  document.getElementById("lessonDescription").textContent =
+    "Learn this topic, listen carefully and practise speaking in English.";
+
+  document.getElementById("lessonNumber").textContent =
+    "Lesson " + (data.lessonIndex + 1) + " of " + lessons.length;
+
+  document.getElementById("completeLesson").disabled =
+    isLessonComplete(lessonKey());
+
+  const totalLessons = LEVELS.reduce((sum, l) => sum + COURSE[l].length, 0);
+  const percent = Math.round(completedTotal() / totalLessons * 100);
+
+  document.getElementById("progressBar").style.width = percent + "%";
+  document.getElementById("progressText").textContent =
+    percent + "% of all lessons completed.";
+
+  document.getElementById("dailyBar").style.width =
+    Math.min(100, todayMinutes() / 25 * 100) + "%";
+
+  document.getElementById("dailyText").textContent =
+    todayMinutes() + " / 25 minutes";
+
+  const levelsBox = document.getElementById("levels");
+  levelsBox.innerHTML = "";
+
+  LEVELS.forEach((l, i) => {
+    const div = document.createElement("div");
+    div.className = "level" +
+      (i === data.levelIndex ? " active" : "") +
+      (i > data.levelIndex ? " locked" : "");
+
+    div.textContent = l + (i > data.levelIndex ? " 🔒" : "");
+
+    if (i <= data.levelIndex) {
+      div.style.cursor = "pointer";
+      div.onclick = () => {
+        if (i === data.levelIndex) {
+          render();
+          return;
+        }
+        if (confirm("Switch to " + l + "?")) {
+          data.levelIndex = i;
+          data.lessonIndex = 0;
+          data.exam = null;
+          save();
+        }
+      };
+    }
+    levelsBox.appendChild(div);
+  });
+
+  document.getElementById("examScore").textContent =
+    data.exam && data.exam.finished
+      ? data.exam.score + "/10"
+      : "--";
+
+  const allDone = lessons.every((_, i) =>
+    data.completed[level + "_" + i]
+  );
+
+  document.getElementById("examBtn").disabled =
+    !allDone || data.levelIndex >= LEVELS.length - 1;
+
+  document.getElementById("examInfo").textContent =
+    allDone
+      ? "All " + level + " lessons completed. You can take the exam."
+      : "Complete all " + level + " lessons first.";
+
+  if (data.exam && data.exam.active) {
+    document.getElementById("examCounter").textContent =
+      "Question " + data.exam.asked + " of 10 • Correct: " +
+      data.exam.score;
+  } else {
+    document.getElementById("examCounter").textContent =
+      "10 questions • Need 9 correct to pass";
+  }
+
+  document.getElementById("history").innerHTML =
+    data.history.length
+      ? data.history.slice(-12).reverse().map(x =>
+          "<p>• " + escapeHTML(x) + "</p>"
+        ).join("")
+      : "No learning history yet.";
 }
-function listenExam(){if(examQuestions[examIndex])speak(examQuestions[examIndex][0])}
-function submitExam(){
-let answer=document.getElementById("examAnswer").value.trim();
-if(!answer){alert("Please answer the question.");return}
-let result=evaluate(examQuestions[examIndex],answer);
-let feedback=document.getElementById("examFeedback");
-showResult(feedback,result);
-if(result.ok)examScore++;
-examIndex++;
-if(examIndex<10){
-setTimeout(showExam,1800);
-return;
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
 }
-setTimeout(()=>{
-document.getElementById("examArea").classList.add("hidden");
-if(examScore>=9){
-data.examPassed.push(data.level);
-let i=levelIndex();
-if(i<keys.length-1){data.level=keys[i+1];data.lessonIndex=0}
-feedback.innerHTML="<p class='good'><b>Congratulations! You passed "+examScore+"/10.</b> Next level unlocked.</p>";
-}else{
-feedback.innerHTML="<p class='bad'><b>You scored "+examScore+"/10.</b> You need at least 9 correct answers. Practise and try again.</p>";
+
+/* --------------------------------
+   GEMINI API CONNECTION
+---------------------------------- */
+
+let busy = false;
+
+async function askAI(mode, question = "", answer = "") {
+  if (busy) return null;
+
+  busy = true;
+  document.getElementById("status").textContent =
+    "Gemini is thinking...";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        mode,
+        question,
+        answer,
+        level: currentLevel(),
+        lesson: currentLessons()[data.lessonIndex],
+        previous_interaction_id: data.interactionId
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.details || result.error || "Gemini request failed"
+      );
+    }
+
+    if (result.interaction_id) {
+      data.interactionId = result.interaction_id;
+      save();
+    }
+
+    document.getElementById("status").textContent =
+      "Connected to Gemini.";
+
+    return result.result;
+
+  } catch (error) {
+    document.getElementById("status").textContent =
+      "Connection error: " + error.message;
+
+    showFeedback(
+      "Could not connect to Gemini. Please check your internet, Worker URL and API settings.",
+      false
+    );
+
+    return null;
+  } finally {
+    busy = false;
+  }
 }
-save();render();
-},1800);
+
+/* --------------------------------
+   QUESTION AND SPEAKING
+---------------------------------- */
+
+let currentQuestion = "";
+let modeNow = "lesson";
+let examQuestionNumber = 0;
+
+function showFeedback(message, good) {
+  const box = document.getElementById("feedback");
+  box.classList.remove("hidden");
+  box.innerHTML = message;
+  box.className = "feedback " + (good ? "good" : "bad");
 }
-function resetProgress(){
-if(confirm("Reset all learning progress?")){
-localStorage.removeItem("friendlyEnglishProgress");
-location.reload();
+
+async function newQuestion() {
+  const result = await askAI("question");
+
+  if (!result) return;
+
+  currentQuestion = result.next_question || "";
+
+  if (!currentQuestion) {
+    showFeedback("The AI did not return a question. Please try again.", false);
+    return;
+  }
+
+  document.getElementById("question").textContent = currentQuestion;
+  document.getElementById("answer").value = "";
+  document.getElementById("feedback").classList.add("hidden");
+  document.getElementById("nextBtn").classList.add("hidden");
+
+  speak(currentQuestion);
 }
+
+document.getElementById("startLesson").onclick = async () => {
+  modeNow = "lesson";
+  document.getElementById("practiceLabel").textContent =
+    "Lesson practice • Answer naturally in English.";
+  await newQuestion();
+};
+
+document.getElementById("submitBtn").onclick = async () => {
+  const answer = document.getElementById("answer").value.trim();
+
+  if (!currentQuestion) {
+    showFeedback("Start a lesson first.", false);
+    return;
+  }
+
+  if (!answer) {
+    showFeedback("Please write or speak your answer first.", false);
+    return;
+  }
+
+  const result = await askAI("evaluate", currentQuestion, answer);
+  if (!result) return;
+
+  const correct = result.correct === true;
+
+  if (modeNow === "exam" && data.exam && data.exam.active) {
+    data.exam.asked++;
+    if (correct) data.exam.score++;
+    data.exam.lastQuestion = currentQuestion;
+  } else if (correct) {
+    data.totalCorrect++;
+  }
+
+  data.history.push(
+    currentLevel() + ": " +
+    (correct ? "Correct answer" : "Needs practice") +
+    " — " + currentQuestion
+  );
+
+  save();
+
+  const corrected = result.corrected_answer || "";
+  const explanation = result.explanation_bn || "";
+  const feedback = result.feedback_bn || "";
+
+  showFeedback(
+    (correct
+      ? "✓ Correct answer!"
+      : "✗ Not quite right.") +
+    "<br><br>" +
+    escapeHTML(feedback) +
+    (corrected
+      ? "<br><br><b>Correct English:</b><br>" +
+        escapeHTML(corrected)
+      : "") +
+    (explanation
+      ? "<br><br><b>ব্যাখ্যা:</b><br>" +
+        escapeHTML(explanation)
+      : ""),
+    correct
+  );
+
+  if (modeNow === "exam") {
+    document.getElementById("nextBtn").classList.remove("hidden");
+  } else {
+    document.getElementById("nextBtn").classList.remove("hidden");
+  }
+};
+
+document.getElementById("nextBtn").onclick = async () => {
+  if (modeNow === "exam" && data.exam && data.exam.active) {
+    if (data.exam.asked >= EXAM_LENGTH) {
+      finishExam();
+      return;
+    }
+  }
+  await newQuestion();
+};
+
+/* --------------------------------
+   LESSON COMPLETION
+---------------------------------- */
+
+document.getElementById("completeLesson").onclick = () => {
+  const key = lessonKey();
+
+  if (data.completed[key]) return;
+
+  data.completed[key] = true;
+  data.history.push(
+    currentLevel() + " lesson completed: " +
+    currentLessons()[data.lessonIndex]
+  );
+
+  if (data.lessonIndex < currentLessons().length - 1) {
+    data.lessonIndex++;
+  }
+
+  save();
+};
+
+/* --------------------------------
+   LEVEL EXAM
+---------------------------------- */
+
+document.getElementById("examBtn").onclick = async () => {
+  const allDone = currentLessons().every((_, i) =>
+    data.completed[currentLevel() + "_" + i]
+  );
+
+  if (!allDone) return;
+
+  data.exam = {
+    active: true,
+    finished: false,
+    asked: 0,
+    score: 0
+  };
+
+  modeNow = "exam";
+  document.getElementById("practiceLabel").textContent =
+    currentLevel() + " level examination • 10 questions";
+
+  save();
+  await newQuestion();
+};
+
+function finishExam() {
+  data.exam.active = false;
+  data.exam.finished = true;
+
+  const score = data.exam.score;
+
+  if (score >= REQUIRED_SCORE) {
+    data.history.push(
+      currentLevel() + " exam passed: " + score + "/10"
+    );
+
+    if (data.levelIndex < LEVELS.length - 1) {
+      const oldLevel = currentLevel();
+      data.levelIndex++;
+      data.lessonIndex = 0;
+      data.exam = {
+        active:false,
+        finished:true,
+        score
+      };
+      data.interactionId = null;
+      data.recentQuestions = [];
+
+      showFeedback(
+        "🎉 Congratulations! You passed " + oldLevel +
+        " with " + score + "/10. " +
+        "Your next level " + currentLevel() + " is unlocked!",
+        true
+      );
+    }
+  } else {
+    data.history.push(
+      currentLevel() + " exam not passed: " + score + "/10"
+    );
+
+    showFeedback(
+      "You scored " + score + "/10. You need 9 correct answers to pass. " +
+      "Review your lessons and try again with new questions.",
+      false
+    );
+  }
+
+  document.getElementById("nextBtn").classList.add("hidden");
+  save();
 }
+
+document.getElementById("resetExam").onclick = () => {
+  if (!confirm("Reset your current exam?")) return;
+
+  data.exam = null;
+  modeNow = "lesson";
+  save();
+
+  showFeedback("Exam reset. You can start again when ready.", true);
+};
+
+/* --------------------------------
+   TEXT TO SPEECH
+---------------------------------- */
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("status").textContent =
+      "Speech playback is not supported in this browser.";
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  utterance.rate = 0.96;
+  utterance.pitch = 1;
+
+  speechSynthesis.speak(utterance);
+}
+
+document.getElementById("listenBtn").onclick = () => {
+  if (currentQuestion) speak(currentQuestion);
+};
+
+/* --------------------------------
+   MICROPHONE SPEECH RECOGNITION
+---------------------------------- */
+
+let recognition = null;
+
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onresult = event => {
+    const spoken = event.results[0][0].transcript;
+    document.getElementById("answer").value = spoken;
+    document.getElementById("status").textContent =
+      "Your spoken answer was captured.";
+  };
+
+  recognition.onerror = event => {
+    document.getElementById("status").textContent =
+      "Microphone error: " + event.error;
+  };
+}
+
+document.getElementById("micBtn").onclick = () => {
+  if (!recognition) {
+    showFeedback(
+      "Microphone speech recognition is not supported here. Please type your answer.",
+      false
+    );
+    return;
+  }
+
+  try {
+    recognition.start();
+    document.getElementById("status").textContent =
+      "Listening... Speak in English.";
+  } catch {
+    document.getElementById("status").textContent =
+      "Microphone is already active. Please try again.";
+  }
+};
+
+/* --------------------------------
+   DAILY PRACTICE TIMER
+---------------------------------- */
+
+let timerInterval = null;
+let seconds = 0;
+
+document.getElementById("timerBtn").onclick = () => {
+  if (timerInterval) return;
+
+  document.getElementById("status").textContent =
+    "Practice timer started.";
+
+  timerInterval = setInterval(() => {
+    seconds++;
+
+    if (seconds >= 60) {
+      data.daily[todayKey()] =
+        (data.daily[todayKey()] || 0) + 1;
+
+      seconds = 0;
+      save();
+    }
+  }, 1000);
+};
+
+document.getElementById("stopTimer").onclick = () => {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+
+  if (seconds > 0) {
+    data.daily[todayKey()] =
+      (data.daily[todayKey()] || 0) + 1;
+    seconds = 0;
+  }
+
+  save();
+  document.getElementById("status").textContent =
+    "Practice timer stopped.";
+};
+
+/* --------------------------------
+   SETTINGS
+---------------------------------- */
+
+document.getElementById("teacher").onchange = event => {
+  data.teacher = event.target.value;
+  save();
+};
+
+document.getElementById("resetProgress").onclick = () => {
+  if (!confirm(
+    "This will erase all learning progress on this browser. Continue?"
+  )) return;
+
+  if (timerInterval) clearInterval(timerInterval);
+
+  data = freshData();
+  localStorage.removeItem(STORAGE_KEY);
+
+  currentQuestion = "";
+  document.getElementById("question").textContent =
+    "Press Start lesson to begin.";
+  document.getElementById("answer").value = "";
+  document.getElementById("feedback").classList.add("hidden");
+
+  save();
+  document.getElementById("status").textContent =
+    "Progress reset.";
+};
+
+/* --------------------------------
+   INITIAL START
+---------------------------------- */
+
 render();
 </script>
+
 </body>
 </html>
