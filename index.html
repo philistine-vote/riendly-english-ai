@@ -210,7 +210,9 @@ if(!("speechSynthesis" in window)){alert("Speech is not supported in this browse
 speechSynthesis.cancel();
 let utterance=new SpeechSynthesisUtterance(text);
 utterance.lang="en-US";
-utterance.rate=.85;
+utterance.rate = 0.95;
+utterance.pitch = 1.0;
+utterance.volume = 1.0;
 speechSynthesis.speak(utterance);
 }
 function speakQuestion(){speak(document.getElementById("question").textContent)}
